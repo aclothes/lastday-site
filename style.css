@@ -105,3 +105,17 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--hairli
 footer a { color: var(--ink-2); }
 code { background: var(--card); border: 1px solid var(--hairline); border-radius: 6px; padding: 1px 6px; font-size: .9em; }
 ul.plain { padding-left: 1.2em; }
+
+/* Language menu (pure HTML <details>, no JavaScript) */
+nav { align-items: center; }
+details.lang { position: relative; }
+details.lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 600; font-size: 15px; }
+details.lang summary::-webkit-details-marker { display: none; }
+details.lang summary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+details.lang[open] summary, details.lang summary:hover { color: var(--link); }
+details.lang ul { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; margin: 0; padding: 6px; list-style: none;
+  background: var(--card); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: 0 8px 24px rgba(18, 38, 63, .16); min-width: 150px; }
+details.lang li a { display: block; padding: 7px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 15px; white-space: nowrap; }
+details.lang li a:hover { background: var(--hairline); }
+details.lang li a[aria-current] { color: var(--link); font-weight: 700; }
+.points { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
