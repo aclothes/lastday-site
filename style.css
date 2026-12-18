@@ -1,46 +1,107 @@
-/* ReturnKeeper site — no external fonts, no scripts, no tracking. */
+/* Lastday site — "Ocean & Ink". No external fonts, no scripts, no tracking.
+   Colours are the app's palette (Shared/Palette.xcassets); all text pairs meet WCAG AA. */
 :root {
-  --bg: #f6f7f6;
-  --card: #ffffff;
-  --text: #1c2321;
-  --muted: #5b6662;
-  --accent: #1a9466;
-  --border: #e3e7e5;
+  --ocean: #4C92D8;
+  --navy: #12263F;
+  --sky: #8EBDEE;
+  --canvas: #F5F8FC;
+  --card: #FFFFFF;
+  --ink: #12263F;
+  --ink-2: #4A5B70;
+  --hairline: #D5E0EC;
+  --sky-soft: #E3EFFB;
+  --link: #2F6FB5;          /* 5.2:1 on white; plain Ocean would be 3.3:1 */
+  --button: #2F6FB5;
+  --button-text: #FFFFFF;
+  --wave: var(--ocean);
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Songti TC", "Noto Serif TC", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Roboto, sans-serif;
+  --rounded: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111413;
-    --card: #1b1f1e;
-    --text: #eef2f0;
-    --muted: #a3aeaa;
-    --accent: #3ccf93;
-    --border: #2a302e;
+    --canvas: #12263F;
+    --card: #1A3150;
+    --ink: #FFFFFF;
+    --ink-2: #B4C8DE;
+    --hairline: #2C4668;
+    --sky-soft: #23406A;
+    --link: #8EBDEE;
+    --button: #8EBDEE;
+    --button-text: #12263F;
   }
 }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Roboto, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 17px/1.65 var(--sans);
 }
-main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
-header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 24px; flex-wrap: wrap; }
-header.site a.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; }
-header.site img { width: 40px; height: 40px; border-radius: 10px; }
-nav a { color: var(--muted); text-decoration: none; margin-left: 16px; }
-nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
-h1 { font-size: 32px; line-height: 1.2; margin: 8px 0 12px; }
-h2 { font-size: 22px; margin: 32px 0 8px; }
-h3 { font-size: 18px; margin: 20px 0 4px; }
-p, li { color: var(--text); }
-.lead { font-size: 19px; color: var(--muted); }
-.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 16px 0; }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 0; list-style: none; }
-.features li { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-.features strong { display: block; margin-bottom: 4px; }
-a { color: var(--accent); }
-.muted { color: var(--muted); font-size: 15px; }
-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
-footer a { color: var(--muted); }
-code { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 20px 72px; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; border-radius: 6px; }
+
+/* Header */
+header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 22px; flex-wrap: wrap; }
+header.site a.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 22px/1 var(--serif); }
+header.site a.brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 2px 8px rgba(18, 38, 63, .15); }
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 15px; }
+nav a:hover, nav a[aria-current="page"] { color: var(--link); }
+
+/* Type */
+h1, h2, h3 { font-family: var(--serif); color: var(--ink); letter-spacing: -0.01em; }
+h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.08; margin: 8px 0 14px; }
+h2 { font-size: 28px; line-height: 1.2; margin: 40px 0 10px; }
+h3 { font-size: 20px; margin: 22px 0 4px; }
+p, li { color: var(--ink); }
+.lead { font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 36em; }
+.muted { color: var(--ink-2); font-size: 15px; }
+.eyebrow { font: 700 13px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+.num { font-family: var(--rounded); font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* Wave divider (the logo's wave, inline SVG) */
+.wave { display: block; width: 180px; height: 34px; margin: 18px 0; }
+.wave path { fill: none; stroke: var(--wave); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.wave.wide { width: 100%; max-width: 420px; margin: 40px auto; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; margin-top: 8px; }
+.hero .logo { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 6px 18px rgba(18, 38, 63, .18); margin-bottom: 14px; }
+.cta { display: inline-block; background: var(--button); color: var(--button-text); text-decoration: none; font-weight: 700;
+       padding: 13px 22px; border-radius: 16px; margin-top: 6px; }
+.phone { justify-self: center; width: 100%; max-width: 300px; }
+.phone img { width: 100%; height: auto; border-radius: 34px; border: 8px solid var(--navy);
+             box-shadow: 0 18px 40px rgba(18, 38, 63, .28); display: block; background: var(--navy); }
+@media (prefers-color-scheme: dark) { .phone img { border-color: #0B1828; } }
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .phone { max-width: 260px; }
+}
+
+/* Selling points */
+.points { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 700px) { .points { grid-template-columns: repeat(3, 1fr); } }
+.points li { background: var(--card); border-radius: 18px; padding: 20px; position: relative; }
+.points .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--sky-soft); display: grid; place-items: center; margin-bottom: 12px; }
+.points .icon svg { width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.points strong { display: block; font: 700 20px/1.25 var(--serif); margin-bottom: 6px; }
+.points p { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+/* Receipt card (torn edge) */
+.card { background: var(--card); border-radius: 18px; padding: 22px; margin: 18px 0; }
+.receipt { background: var(--card); padding: 24px 24px 34px; margin: 22px 0; border-radius: 18px 18px 0 0;
+  --tooth: 14px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+                conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+                conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x; }
+.receipt .perf { border-top: 2px dashed var(--hairline); margin: 18px -8px 0; }
+.receipt h2 { margin-top: 0; }
+
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 14px; }
+footer a { color: var(--ink-2); }
+code { background: var(--card); border: 1px solid var(--hairline); border-radius: 6px; padding: 1px 6px; font-size: .9em; }
+ul.plain { padding-left: 1.2em; }
